@@ -13,7 +13,7 @@
         <item algoitem="proposition PREND_LA_VALEUR 0" code="5#proposition#0#pasliste" />
         <item algoitem="essais PREND_LA_VALEUR 0" code="5#essais#0#pasliste" />
         <item algoitem='AFFICHER* "Devine le nombre entre 1 et 100"' code="4#Devine le nombre entre 1 et 100#1" />
-        <item algoitem="TANT_QUE (proposition!=secret) FAIRE" code="15#proposition!=secret" >
+        <item algoitem="TANT_QUE (proposition!=secret &amp;&amp; essais&lt;10) FAIRE" code="15#proposition!=secret &amp;&amp; essais&lt;10" >
             <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
             <item algoitem="LIRE proposition" code="2#proposition#pasliste" />
             <item algoitem="essais PREND_LA_VALEUR essais+1" code="5#essais#essais+1#pasliste" />
@@ -34,9 +34,19 @@
             </item>
             <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
         </item>
-        <item algoitem='AFFICHER* "Bravo, tu as trouvé !"' code="4#Bravo, tu as trouvé !#1" />
-        <item algoitem="AFFICHER &quot;Nombre d'essais : &quot;" code="4#Nombre d'essais : #0" />
-        <item algoitem="AFFICHER* essais" code="3#essais#1#pasliste" />
+        <item algoitem="SI (proposition==secret) ALORS" code="6#proposition==secret" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER* "Bravo, tu as trouvé !"' code="4#Bravo, tu as trouvé !#1" />
+            <item algoitem="AFFICHER &quot;Nombre d'essais : &quot;" code="4#Nombre d'essais : #0" />
+            <item algoitem="AFFICHER* essais" code="3#essais#1#pasliste" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem='AFFICHER "Perdu, le nombre était "' code="4#Perdu, le nombre était #0" />
+                <item algoitem="AFFICHER* secret" code="3#secret#1#pasliste" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
 </Algo>
