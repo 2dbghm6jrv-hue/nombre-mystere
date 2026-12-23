@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Jeu du nombre mystère" courant="FIN_ALGORITHME" />
+    <fonction fctcode="" fctetat="inactif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="secret EST_DU_TYPE NOMBRE" code="1#NOMBRE#secret" />
+        <item algoitem="proposition EST_DU_TYPE NOMBRE" code="1#NOMBRE#proposition" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="secret PREND_LA_VALEUR ALGOBOX_ALEA_ENT(1,100)" code="5#secret#ALGOBOX_ALEA_ENT(1,100)#pasliste" />
+        <item algoitem='AFFICHER* "Devine le nombre entre 1 et 100"' code="4#Devine le nombre entre 1 et 100#1" />
+        <item algoitem="LIRE proposition" code="2#proposition#pasliste" />
+        <item algoitem="SI (proposition==secret) ALORS" code="6#proposition==secret" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem='AFFICHER* "Bravo, tu as trouvé !"' code="4#Bravo, tu as trouvé !#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem='AFFICHER "Perdu, le nombre était "' code="4#Perdu, le nombre était #0" />
+                <item algoitem="AFFICHER* secret" code="3#secret#1#pasliste" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
